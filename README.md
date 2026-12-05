@@ -14,6 +14,14 @@ I will post guides of my projects, covering topics such as:
 
 ---
 
+## Roadmap / TODO
+
+- [ ] **Total Brand Overhaul**: Implement the ReedWriteExec visual identity below (dark mode / Dracula palette, `ls -l` terminal header, `755` / `rwx` favicon, custom footer, About page, and custom domain `ReedWriteExec.com` — either by customizing Ananke or migrating to a terminal-native Hugo theme).
+- [ ] **Hermes Live-Blogging Workflow**: Spin up Hugo in dev mode (`hugo server -D`) with the Hermes agent updating posts and images in real time while working on projects.
+- [ ] **Homelab Series Part 3**: Continue the Proxmox + Talos + Terraform series (converting imported VM state into full cluster IaC).
+
+---
+
 # Branding
 
 **ReedWriteExec** (rwx) is a powerful "shibboleth"—a term that acts as a secret handshake for the people you actually want to work with. It tells every Senior Engineer and Hiring Manager that you live in the terminal.
