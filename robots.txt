@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://reed-schimmel.github.io/blog/sitemap.xml

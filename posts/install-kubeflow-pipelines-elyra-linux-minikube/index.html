@@ -1,20 +1,18 @@
-<!doctype html><html lang=en-us zgotmplz><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge,chrome=1"><title>Install Kubeflow Pipelines for Elyra on Linux + Minikube. | ReedWriteExec</title><meta name=viewport content="width=device-width,minimum-scale=1"><meta name=description content="In my quest to find the perfect MLOps workflow to accelerate my financial ML research, I played around with Elyra. It&rsquo;s a set of plugins for Jupyter Notebooks that allows you to visually drag and drop a (Python) pipeline.
-To use the Kubeflow pipelines feature I needed to install Kubeflow Pipelines on my local machine. The Elyra documentation on this uses Docker Desktop for MacOS or Windows. As my machine is running Pop!_OS 21.04 and I already had Minikube installed from installing MLRun, I adapted the Elyra Kubeflow Pipelines Guide to use Minikube."><meta name=generator content="Hugo 0.155.2"><meta name=robots content="noindex, nofollow"><meta name=author content="Reed Schimmel"><link rel=stylesheet href=/blog/ananke/css/main.min.css><link rel=canonical href=https://reed-schimmel.github.io/blog/posts/install-kubeflow-pipelines-elyra-linux-minikube/><meta property="og:url" content="https://reed-schimmel.github.io/blog/posts/install-kubeflow-pipelines-elyra-linux-minikube/"><meta property="og:site_name" content="ReedWriteExec"><meta property="og:title" content="Install Kubeflow Pipelines for Elyra on Linux + Minikube."><meta property="og:description" content="In my quest to find the perfect MLOps workflow to accelerate my financial ML research, I played around with Elyra. It’s a set of plugins for Jupyter Notebooks that allows you to visually drag and drop a (Python) pipeline.
-To use the Kubeflow pipelines feature I needed to install Kubeflow Pipelines on my local machine. The Elyra documentation on this uses Docker Desktop for MacOS or Windows. As my machine is running Pop!_OS 21.04 and I already had Minikube installed from installing MLRun, I adapted the Elyra Kubeflow Pipelines Guide to use Minikube."><meta property="og:locale" content="en_us"><meta property="og:type" content="article"><meta property="article:section" content="posts"><meta property="article:published_time" content="2022-02-23T10:01:18+00:00"><meta property="article:modified_time" content="2022-02-23T10:01:18+00:00"><meta property="article:tag" content="Elyra"><meta itemprop=name content="Install Kubeflow Pipelines for Elyra on Linux + Minikube."><meta itemprop=description content="In my quest to find the perfect MLOps workflow to accelerate my financial ML research, I played around with Elyra. It’s a set of plugins for Jupyter Notebooks that allows you to visually drag and drop a (Python) pipeline.
-To use the Kubeflow pipelines feature I needed to install Kubeflow Pipelines on my local machine. The Elyra documentation on this uses Docker Desktop for MacOS or Windows. As my machine is running Pop!_OS 21.04 and I already had Minikube installed from installing MLRun, I adapted the Elyra Kubeflow Pipelines Guide to use Minikube."><meta itemprop=datePublished content="2022-02-23T10:01:18+00:00"><meta itemprop=dateModified content="2022-02-23T10:01:18+00:00"><meta itemprop=wordCount content="419"><meta itemprop=keywords content="Elyra"><meta name=twitter:card content="summary"><meta name=twitter:title content="Install Kubeflow Pipelines for Elyra on Linux + Minikube."><meta name=twitter:description content="In my quest to find the perfect MLOps workflow to accelerate my financial ML research, I played around with Elyra. It’s a set of plugins for Jupyter Notebooks that allows you to visually drag and drop a (Python) pipeline.
-To use the Kubeflow pipelines feature I needed to install Kubeflow Pipelines on my local machine. The Elyra documentation on this uses Docker Desktop for MacOS or Windows. As my machine is running Pop!_OS 21.04 and I already had Minikube installed from installing MLRun, I adapted the Elyra Kubeflow Pipelines Guide to use Minikube."></head><body class="ma0 avenir bg-near-white"><header><div class=bg-black><nav class="pv3 ph3 ph4-ns" role=navigation><div class="flex-l justify-between items-center center"><a href=/blog/ class="f3 fw2 hover-white no-underline white-90 dib">ReedWriteExec</a><div class="flex-l items-center"><div class=ananke-socials></div></div></div></nav></div></header><main class=pb7 role=main><article class="flex-l flex-wrap justify-between mw8 center ph3"><header class="mt4 w-100"><aside class="instapaper_ignoref b helvetica tracked ttu">Posts</aside><div id=sharing class="mt3 ananke-socials"></div><h1 class="f1 athelas mt3 mb1">Install Kubeflow Pipelines for Elyra on Linux + Minikube.</h1><p class=tracked>By <strong>Reed Schimmel</strong></p><time class="f6 mv4 dib tracked" datetime=2022-02-23T10:01:18Z>February 23, 2022</time></header><div class="nested-copy-line-height lh-copy serif f4 nested-links mid-gray pr4-l w-two-thirds-l"><p>In my quest to find the perfect MLOps workflow to accelerate my financial ML research, I played around with <a href=https://elyra.readthedocs.io/en/latest/getting_started/overview.html>Elyra</a>. It&rsquo;s a set of plugins for Jupyter Notebooks that allows you to visually drag and drop a (Python) pipeline.</p><p>To use the Kubeflow pipelines feature I needed to install Kubeflow Pipelines on my local machine. The <a href=https://elyra.readthedocs.io/en/latest/recipes/deploying-kubeflow-locally-for-dev.html>Elyra documentation</a> on this uses Docker Desktop for MacOS or Windows. As my machine is running <a href=https://pop.system76.com/>Pop!_OS</a> 21.04 and I already had Minikube installed from installing MLRun, I adapted the <a href=https://elyra.readthedocs.io/en/latest/recipes/deploying-kubeflow-locally-for-dev.html>Elyra Kubeflow Pipelines Guide</a> to use Minikube.</p><p><strong>Prerequisites:</strong></p><ol><li><a href=https://minikube.sigs.k8s.io/docs/start/>Install Minikube</a></li><li><a href=https://elyra.readthedocs.io/en/latest/getting_started/installation.html>Install Elyra</a></li></ol><h2 id=start-minikube>Start Minikube</h2><p>The Elyra guide states that the <strong>minimium hardware requirements are 4 CPUs and 8GB of RAM</strong>.
-My system has 6c/12t and 64GB of RAM, so adjust the values in the command below to match your system.</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-shell data-lang=shell><span style=display:flex><span>minikube start --vm-driver<span style=color:#f92672>=</span>docker --cpus<span style=color:#f92672>=</span><span style=color:#ae81ff>6</span> --memory<span style=color:#f92672>=</span><span style=color:#e6db74>&#39;24g&#39;</span> --kubernetes-version<span style=color:#f92672>=</span>v1.16.8
-</span></span></code></pre></div><h2 id=install-kubeflow-pipelines>Install KubeFlow Pipelines</h2><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-Shell data-lang=Shell><span style=display:flex><span>export PIPELINE_VERSION<span style=color:#f92672>=</span>1.4.0
+<!doctype html><html lang=en-US><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge,chrome=1"><title>Install Kubeflow Pipelines for Elyra on Linux + Minikube. | ReedWriteExec</title><meta name=viewport content="width=device-width,minimum-scale=1"><meta name=description content="How to install Kubeflow Pipelines locally on Linux with Minikube and connect it as a runtime for Elyra visual Jupyter pipelines."><meta name=generator content="Hugo 0.171.0"><meta name=robots content="index, follow"><meta name=author content="Reed Schimmel"><link rel=stylesheet href=/blog/ananke/css/main.f82afcf94fc926e2e503f7fab9f60955171baabbab1ce6f8cd207480e0d151f8.css integrity="sha256-+Cr8+U/JJuLlA/f6ufYJVRcbqrurHOb4zSB0gODRUfg=" crossorigin=anonymous><script>(function(){"use strict";function t(){for(var t=document.querySelectorAll(".code-block .code-copy[hidden]"),e=0;e<t.length;e++)t[e].hidden=!1}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",t):t();function e(e){var t=e.querySelector(".code-copy-label"),n=t?t.textContent:null;e.classList.add("is-copied"),t&&(t.textContent="Copied"),window.setTimeout(function(){e.classList.remove("is-copied"),t&&n!==null&&(t.textContent=n)},2e3)}function n(e){var n,t=document.createElement("textarea");t.value=e,t.setAttribute("readonly",""),t.style.position="absolute",t.style.left="-9999px",document.body.appendChild(t),t.select(),n=!1;try{n=document.execCommand("copy")}catch{n=!1}return document.body.removeChild(t),n}function s(t){var s,o,a,i=t.closest(".code-block");if(!i)return;if(s=i.querySelector("pre"),!s)return;a=s.querySelector("code")||s,o=a.innerText,navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(o).then(function(){e(t)},function(){n(o)&&e(t)}):n(o)&&e(t)}document.addEventListener("click",function(e){var t=e.target.closest(".code-copy");t&&s(t)})})()</script><link rel=canonical href=https://reed-schimmel.github.io/blog/posts/install-kubeflow-pipelines-elyra-linux-minikube/><meta property="og:url" content="https://reed-schimmel.github.io/blog/posts/install-kubeflow-pipelines-elyra-linux-minikube/"><meta property="og:site_name" content="ReedWriteExec"><meta property="og:title" content="Install Kubeflow Pipelines for Elyra on Linux + Minikube."><meta property="og:description" content="How to install Kubeflow Pipelines locally on Linux with Minikube and connect it as a runtime for Elyra visual Jupyter pipelines."><meta property="og:locale" content="en_US"><meta property="og:type" content="article"><meta property="article:section" content="posts"><meta property="article:published_time" content="2022-02-23T10:01:18+00:00"><meta property="article:modified_time" content="2026-12-04T19:56:47-06:00"><meta property="article:tag" content="Elyra"><meta itemprop=name content="Install Kubeflow Pipelines for Elyra on Linux + Minikube."><meta itemprop=description content="How to install Kubeflow Pipelines locally on Linux with Minikube and connect it as a runtime for Elyra visual Jupyter pipelines."><meta itemprop=datePublished content="2022-02-23T10:01:18+00:00"><meta itemprop=dateModified content="2026-12-04T19:56:47-06:00"><meta itemprop=wordCount content="427"><meta itemprop=keywords content="Elyra"><meta name=twitter:card content="summary"><meta name=twitter:title content="Install Kubeflow Pipelines for Elyra on Linux + Minikube."><meta name=twitter:description content="How to install Kubeflow Pipelines locally on Linux with Minikube and connect it as a runtime for Elyra visual Jupyter pipelines."></head><body class="ma0 avenir bg-near-white production is-page is-page page-kfp-minikube-elyra"><header><div class=bg-black><nav class="ananke-nav pv3 ph3 ph4-ns" role=navigation data-submenu-mode=split><div class="ananke-nav-inner flex flex-wrap items-center justify-between center"><div class="ananke-nav-group ananke-nav-lead flex-l items-center"><a href=/blog/ class="ananke-nav-brand f3 fw2 hover-white white-90 dib no-underline">ReedWriteExec</a></div><div id=ananke-nav-panel class="ananke-nav-group ananke-nav-panel flex-l items-center"><div class=ananke-socials></div></div></div></nav></div></header><main class=pb7 role=main><article class="page-kfp-minikube-elyra flex-l mw7 center ph3 flex-wrap justify-between"><header class="mt4 w-100"><aside class="instapaper_ignoref b helvetica tracked ttu"><a class="link dim" href=https://reed-schimmel.github.io/blog/posts/>Posts</a></aside><div id=sharing class="mt3 ananke-socials"></div><h1 class="f1 athelas mt3 mb1">Install Kubeflow Pipelines for Elyra on Linux + Minikube.</h1><p class=tracked><strong>Reed Schimmel</strong></p><time class="f6 mv4 dib tracked" datetime=2022-02-23T10:01:18Z>February 23, 2022</time>
+<span class="f6 mv4 dib tracked">- 3 minute read </span><span class="f6 mv4 dib tracked">- 427 words</span></header><div class="nested-copy-line-height lh-copy hyphenate serif f4 nested-links mid-gray pr4-l w-100-l"><p>In my quest to find the perfect MLOps workflow to accelerate my financial ML research, I played around with <a href=https://elyra.readthedocs.io/en/latest/getting_started/overview.html>Elyra</a>. It&rsquo;s a set of plugins for Jupyter Notebooks that allows you to visually drag and drop a (Python) pipeline.</p><p>To use the Kubeflow pipelines feature I needed to install Kubeflow Pipelines on my local machine. The <a href=https://elyra.readthedocs.io/en/latest/recipes/deploying-kubeflow-locally-for-dev.html>Elyra documentation</a> on this uses Docker Desktop for MacOS or Windows. As my machine is running <a href=https://pop.system76.com/>Pop!_OS</a> 21.04 and I already had Minikube installed from installing MLRun, I adapted the <a href=https://elyra.readthedocs.io/en/latest/recipes/deploying-kubeflow-locally-for-dev.html>Elyra Kubeflow Pipelines Guide</a> to use Minikube.</p><p><strong>Prerequisites:</strong></p><ol><li><a href=https://minikube.sigs.k8s.io/docs/start/>Install Minikube</a></li><li><a href=https://elyra.readthedocs.io/en/latest/getting_started/installation.html>Install Elyra</a></li></ol><h2 id=start-minikube>Start Minikube</h2><p>The Elyra guide states that the <strong>minimum hardware requirements are 4 CPUs and 8GB of RAM</strong>.
+My system has 6c/12t and 64GB of RAM, so adjust the values in the command below to match your system.</p><div class=code-block><button class=code-copy type=button hidden aria-label="Copy code to clipboard">
+<span class=code-copy-label aria-hidden=true>Copy</span></button><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span>minikube start --vm-driver<span style=color:#f92672>=</span>docker --cpus<span style=color:#f92672>=</span><span style=color:#ae81ff>6</span> --memory<span style=color:#f92672>=</span><span style=color:#e6db74>&#39;24g&#39;</span> --kubernetes-version<span style=color:#f92672>=</span>v1.16.8</span></span></code></pre></div></div><h2 id=install-kubeflow-pipelines>Install Kubeflow Pipelines</h2><div class=code-block><button class=code-copy type=button hidden aria-label="Copy code to clipboard">
+<span class=code-copy-label aria-hidden=true>Copy</span></button><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span>export PIPELINE_VERSION<span style=color:#f92672>=</span>1.4.0
 </span></span><span style=display:flex><span>minikube kubectl -- apply -k <span style=color:#e6db74>&#34;github.com/kubeflow/pipelines/manifests/kustomize/cluster-scoped-resources?ref=</span>$PIPELINE_VERSION<span style=color:#e6db74>&#34;</span>
 </span></span><span style=display:flex><span>minikube kubectl -- wait --for condition<span style=color:#f92672>=</span>established --timeout<span style=color:#f92672>=</span>60s crd/applications.app.k8s.io
-</span></span><span style=display:flex><span>minikube kubectl -- apply -k <span style=color:#e6db74>&#34;github.com/elyra-ai/elyra/etc/kubernetes/kubeflow-pipelines?ref=master&#34;</span>
-</span></span></code></pre></div><p>Run the code below and wait for pods and deployments to be ready.</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-shell data-lang=shell><span style=display:flex><span>minikube kubectl -- get all -n kubeflow
-</span></span></code></pre></div><p>Port foward the Kubeflow Pipelines API</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-shell data-lang=shell><span style=display:flex><span>minikube kubectl -- port-forward <span style=color:#66d9ef>$(</span>minikube kubectl -- get pods -n kubeflow | grep ml-pipeline-ui | cut -d<span style=color:#e6db74>&#39; &#39;</span> -f1<span style=color:#66d9ef>)</span> 31380:3000 -n kubeflow &amp;
-</span></span></code></pre></div><p>Add minio-service to local hosts file</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-shell data-lang=shell><span style=display:flex><span>echo <span style=color:#e6db74>&#39;127.0.0.1  minio-service&#39;</span> | sudo tee -a /etc/hosts
-</span></span></code></pre></div><p>Port foward the minio service</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-shell data-lang=shell><span style=display:flex><span>minikube kubectl -- port-forward <span style=color:#66d9ef>$(</span>minikube kubectl -- get pods -n kubeflow | grep minio | cut -d<span style=color:#e6db74>&#39; &#39;</span> -f1<span style=color:#66d9ef>)</span> 9000:9000 -n kubeflow &amp;
-</span></span></code></pre></div><h3 id=the-resulting-endpoints>The Resulting Endpoints:</h3><ul><li>UI Endpoint: http://localhost:31380</li><li>API Endpoint: http://localhost:31380/pipeline</li><li>Object Storage Endpoint: http://minio-service:9000</li></ul><h2 id=connect-local-kubeflow-pipelines-to-elyra>Connect Local Kubeflow Pipelines to Elyra</h2><p><a href=https://elyra.readthedocs.io/en/latest/user_guide/runtime-conf.html#managing-runtime-configurations-using-the-elyra-cli>Elyra Runtime CLI Docs</a>
+</span></span><span style=display:flex><span>minikube kubectl -- apply -k <span style=color:#e6db74>&#34;github.com/elyra-ai/elyra/etc/kubernetes/kubeflow-pipelines?ref=master&#34;</span></span></span></code></pre></div></div><p>Run the code below and wait for pods and deployments to be ready.</p><div class=code-block><button class=code-copy type=button hidden aria-label="Copy code to clipboard">
+<span class=code-copy-label aria-hidden=true>Copy</span></button><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span>minikube kubectl -- get all -n kubeflow</span></span></code></pre></div></div><p>Port forward the Kubeflow Pipelines API</p><div class=code-block><button class=code-copy type=button hidden aria-label="Copy code to clipboard">
+<span class=code-copy-label aria-hidden=true>Copy</span></button><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span>minikube kubectl -- port-forward <span style=color:#66d9ef>$(</span>minikube kubectl -- get pods -n kubeflow | grep ml-pipeline-ui | cut -d<span style=color:#e6db74>&#39; &#39;</span> -f1<span style=color:#66d9ef>)</span> 31380:3000 -n kubeflow &amp;</span></span></code></pre></div></div><p>Add minio-service to local hosts file</p><div class=code-block><button class=code-copy type=button hidden aria-label="Copy code to clipboard">
+<span class=code-copy-label aria-hidden=true>Copy</span></button><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span>echo <span style=color:#e6db74>&#39;127.0.0.1  minio-service&#39;</span> | sudo tee -a /etc/hosts</span></span></code></pre></div></div><p>Port forward the minio service</p><div class=code-block><button class=code-copy type=button hidden aria-label="Copy code to clipboard">
+<span class=code-copy-label aria-hidden=true>Copy</span></button><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span>minikube kubectl -- port-forward <span style=color:#66d9ef>$(</span>minikube kubectl -- get pods -n kubeflow | grep minio | cut -d<span style=color:#e6db74>&#39; &#39;</span> -f1<span style=color:#66d9ef>)</span> 9000:9000 -n kubeflow &amp;</span></span></code></pre></div></div><h3 id=the-resulting-endpoints>The Resulting Endpoints:</h3><ul><li>UI Endpoint: http://localhost:31380</li><li>API Endpoint: http://localhost:31380/pipeline</li><li>Object Storage Endpoint: http://minio-service:9000</li></ul><h2 id=connect-local-kubeflow-pipelines-to-elyra>Connect Local Kubeflow Pipelines to Elyra</h2><p><a href=https://elyra.readthedocs.io/en/latest/user_guide/runtime-conf.html#managing-runtime-configurations-using-the-elyra-cli>Elyra Runtime CLI Docs</a>
 <a href=https://elyra.readthedocs.io/en/latest/user_guide/runtime-conf.html#kubeflow-pipelines-engine-engine>Finding your Kubeflow Engine</a>
-The code below will add your local Kubeflow Pipelines instance to Elyra.</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-Shell data-lang=Shell><span style=display:flex><span>elyra-metadata install runtimes <span style=color:#ae81ff>\
+The code below will add your local Kubeflow Pipelines instance to Elyra.</p><div class=code-block><button class=code-copy type=button hidden aria-label="Copy code to clipboard">
+<span class=code-copy-label aria-hidden=true>Copy</span></button><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span>elyra-metadata install runtimes <span style=color:#ae81ff>\
 </span></span></span><span style=display:flex><span>    --display_name<span style=color:#f92672>=</span><span style=color:#e6db74>&#34;Minikube Kubeflow Pipelines Runtime&#34;</span> <span style=color:#ae81ff>\
 </span></span></span><span style=display:flex><span>    --name<span style=color:#f92672>=</span>kfp-local <span style=color:#ae81ff>\
 </span></span></span><span style=display:flex><span>    --api_endpoint<span style=color:#f92672>=</span>http://localhost:31380/pipeline <span style=color:#ae81ff>\
@@ -25,6 +23,115 @@ The code below will add your local Kubeflow Pipelines instance to Elyra.</p><div
 </span></span></span><span style=display:flex><span>    --cos_password<span style=color:#f92672>=</span>minio123 <span style=color:#ae81ff>\
 </span></span></span><span style=display:flex><span>    --cos_bucket<span style=color:#f92672>=</span>testbucket <span style=color:#ae81ff>\
 </span></span></span><span style=display:flex><span>    --tags<span style=color:#f92672>=</span><span style=color:#e6db74>&#34;[&#39;kfp&#39;, &#39;v1.0&#39;]&#34;</span> <span style=color:#ae81ff>\
-</span></span></span><span style=display:flex><span>    --schema_name<span style=color:#f92672>=</span>kfp
-</span></span></code></pre></div><p>In the Jupyter Lab UI we can view our new runtime configuration.</p><p><img src=/images/jupyter-lab-ui-kfp.png alt="Jupyter Lab UI"></p><p>I was then able to run the <a href=https://github.com/elyra-ai/examples/tree/master/pipelines/introduction-to-generic-pipelines>example generic pipeline</a> on my new Kubeflow Pipelines runetime! For more details on this see <a href=https://elyra.readthedocs.io/en/latest/user_guide/runtime-conf.html#verifying-runtime-configurations>Verify Runtime Config</a>.</p><h2 id=shutdown-minikube>Shutdown Minikube</h2><p>When you are done with your work and wish to shutdown the service run the following:</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-shell data-lang=shell><span style=display:flex><span>minikube stop
-</span></span></code></pre></div><hr><p>Disclaimer: I wrote this in Dec 2021 and published it Feb 2022. Some of this information may be outdated. If you would like to alert me to errors or other problems, please email me at <a href=mailto:blogfeedback.1kzbq@simplelogin.co>blogfeedback.1kzbq@simplelogin.co</a></p><ul class=pa0><li class="list di"><a href=/blog/tags/elyra/ class="link f5 grow no-underline br-pill ba ph3 pv2 mb2 dib black sans-serif">Elyra</a></li></ul><div class="mt6 instapaper_ignoref"></div></div><aside class="w-30-l mt6-l"></aside></article></main><footer class="bg-black bottom-0 w-100 pa3" role=contentinfo><div class="flex justify-between"><a class="f4 fw4 hover-white no-underline white-70 dn dib-ns pv2 ph3" href=https://reed-schimmel.github.io/blog/>&copy; ReedWriteExec 2026</a><div><div class=ananke-socials></div></div></div></footer></body></html>
+</span></span></span><span style=display:flex><span>    --schema_name<span style=color:#f92672>=</span>kfp</span></span></code></pre></div></div><p>In the Jupyter Lab UI we can view our new runtime configuration.</p><p><img alt="Jupyter Lab UI" src=/blog/images/jupyter-lab-ui-kfp.png></p><p>I was then able to run the <a href=https://github.com/elyra-ai/examples/tree/master/pipelines/introduction-to-generic-pipelines>example generic pipeline</a> on my new Kubeflow Pipelines runtime! For more details on this see <a href=https://elyra.readthedocs.io/en/latest/user_guide/runtime-conf.html#verifying-runtime-configurations>Verify Runtime Config</a>.</p><h2 id=shutdown-minikube>Shutdown Minikube</h2><p>When you are done with your work and wish to shutdown the service run the following:</p><div class=code-block><button class=code-copy type=button hidden aria-label="Copy code to clipboard">
+<span class=code-copy-label aria-hidden=true>Copy</span></button><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span>minikube stop</span></span></code></pre></div></div><hr><p>Disclaimer: I wrote this in Dec 2021 and published it Feb 2022. Some of this information may be outdated. If you would like to alert me to errors or other problems, please email me at <a href=mailto:blogfeedback.1kzbq@simplelogin.co>blogfeedback.1kzbq@simplelogin.co</a></p><ul class=pa0></ul><ul class=pa0><li class="list di"><a href=/blog/tags/elyra/ class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">Elyra</a></li></ul></div></article></main><footer class="bg-black bottom-0 w-100 pa3" role=contentinfo><div class="flex flex-wrap justify-between"><a class="f4 fw4 hover-white white-70 dib pv2 ph3 no-underline" href=https://reed-schimmel.github.io/blog/>&copy; ReedWriteExec 2026</a><div class="ph3 ph0-ns"><div class=ananke-socials></div></div></div></footer></body></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
