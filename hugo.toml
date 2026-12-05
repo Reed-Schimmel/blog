@@ -1,0 +1,17 @@
+baseURL = 'https://reed-schimmel.github.io/blog/'
+locale = 'en-US'
+title = 'ReedWriteExec'
+theme = 'ananke'
+enableRobotsTXT = true
+enableGitInfo = true
+
+[params]
+  description = 'DevOps, AI infrastructure, homelab engineering, and automation guides by Reed Schimmel.'
+  author = 'Reed Schimmel'
+  show_reading_time = true
+
+[markup.goldmark.renderHooks.image]
+  useEmbedded = 'fallback'
+
+[markup.goldmark.renderHooks.link]
+  useEmbedded = 'fallback'

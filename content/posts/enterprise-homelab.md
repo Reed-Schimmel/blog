@@ -1,6 +1,6 @@
 ---
 title: "Bringing Work Home: Replicating Enterprise DevOps in a Homelab"
-date: 2024-07-01T10:01:18.000Z
+date: 2024-06-29T10:01:18.000Z
 draft: false
 slug: bringing-work-home-replicating-enterprise-devops-in-a-homelab
 github_link: "https://github.com/Reed-Schimmel/blog"
@@ -11,7 +11,7 @@ tags:
   - Talos
   - Kubernetes
 bg_image: ""
-description: ""
+description: "How I replicated an enterprise Cloud DevOps stack (Terraform, Kubernetes, ArgoCD, and Argo Workflows) at home using Proxmox VE and Talos Linux."
 toc:
 # Copyright (c) 2026 Reed Schimmel. All Rights Reserved.
 ---
@@ -52,10 +52,10 @@ Now, two years later, I am polishing up [this repository](https://github.com/Ree
 
 ---
 
-- Next Article: [Homelab Tech Details](/posts/Terraform_Proxmox_Talos.md)
+- Next Article: [Homelab Tech Details](/posts/terraform-proxmox-talos.md)
 - [Project Source Code](https://github.com/Reed-Schimmel/pve-k8s-iac-homelab/tree/main)
 
 ---
 
-Date: July 1, 2024
+Date: June 29, 2024
 Copyright (c) 2024 Reed Schimmel. All rights reserved.

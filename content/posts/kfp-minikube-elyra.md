@@ -8,7 +8,7 @@ author: "Reed Schimmel"
 tags:
   - Elyra
 bg_image: ""
-description: ""
+description: "How to install Kubeflow Pipelines locally on Linux with Minikube and connect it as a runtime for Elyra visual Jupyter pipelines."
 toc:
 # Copyright (c) 2026 Reed Schimmel. All Rights Reserved.
 ---
@@ -22,32 +22,32 @@ To use the Kubeflow pipelines feature I needed to install Kubeflow Pipelines on 
 2. [Install Elyra](https://elyra.readthedocs.io/en/latest/getting_started/installation.html)
 
 ## Start Minikube
-The Elyra guide states that the **minimium hardware requirements are 4 CPUs and 8GB of RAM**.
+The Elyra guide states that the **minimum hardware requirements are 4 CPUs and 8GB of RAM**.
 My system has 6c/12t and 64GB of RAM, so adjust the values in the command below to match your system.
-``` shell
+```bash
 minikube start --vm-driver=docker --cpus=6 --memory='24g' --kubernetes-version=v1.16.8
 ```
-## Install KubeFlow Pipelines
-``` Shell
+## Install Kubeflow Pipelines
+```bash
 export PIPELINE_VERSION=1.4.0
 minikube kubectl -- apply -k "github.com/kubeflow/pipelines/manifests/kustomize/cluster-scoped-resources?ref=$PIPELINE_VERSION"
 minikube kubectl -- wait --for condition=established --timeout=60s crd/applications.app.k8s.io
 minikube kubectl -- apply -k "github.com/elyra-ai/elyra/etc/kubernetes/kubeflow-pipelines?ref=master"
 ```
 Run the code below and wait for pods and deployments to be ready.
-``` shell
+```bash
 minikube kubectl -- get all -n kubeflow
 ```
-Port foward the Kubeflow Pipelines API
-``` shell
+Port forward the Kubeflow Pipelines API
+```bash
 minikube kubectl -- port-forward $(minikube kubectl -- get pods -n kubeflow | grep ml-pipeline-ui | cut -d' ' -f1) 31380:3000 -n kubeflow &
 ```
 Add minio-service to local hosts file
-``` shell
+```bash
 echo '127.0.0.1  minio-service' | sudo tee -a /etc/hosts
 ```
-Port foward the minio service
-``` shell
+Port forward the minio service
+```bash
 minikube kubectl -- port-forward $(minikube kubectl -- get pods -n kubeflow | grep minio | cut -d' ' -f1) 9000:9000 -n kubeflow &
 ```
 ### The Resulting Endpoints:
@@ -58,7 +58,7 @@ minikube kubectl -- port-forward $(minikube kubectl -- get pods -n kubeflow | gr
 [Elyra Runtime CLI Docs](https://elyra.readthedocs.io/en/latest/user_guide/runtime-conf.html#managing-runtime-configurations-using-the-elyra-cli)
 [Finding your Kubeflow Engine](https://elyra.readthedocs.io/en/latest/user_guide/runtime-conf.html#kubeflow-pipelines-engine-engine)
 The code below will add your local Kubeflow Pipelines instance to Elyra.
-``` Shell
+```bash
 elyra-metadata install runtimes \
     --display_name="Minikube Kubeflow Pipelines Runtime" \
     --name=kfp-local \
@@ -76,10 +76,10 @@ In the Jupyter Lab UI we can view our new runtime configuration.
 
 ![Jupyter Lab UI](/images/jupyter-lab-ui-kfp.png)
 
-I was then able to run the [example generic pipeline](https://github.com/elyra-ai/examples/tree/master/pipelines/introduction-to-generic-pipelines) on my new Kubeflow Pipelines runetime! For more details on this see [Verify Runtime Config](https://elyra.readthedocs.io/en/latest/user_guide/runtime-conf.html#verifying-runtime-configurations).
+I was then able to run the [example generic pipeline](https://github.com/elyra-ai/examples/tree/master/pipelines/introduction-to-generic-pipelines) on my new Kubeflow Pipelines runtime! For more details on this see [Verify Runtime Config](https://elyra.readthedocs.io/en/latest/user_guide/runtime-conf.html#verifying-runtime-configurations).
 ## Shutdown Minikube
 When you are done with your work and wish to shutdown the service run the following:
-``` shell
+```bash
 minikube stop
 ```
 
